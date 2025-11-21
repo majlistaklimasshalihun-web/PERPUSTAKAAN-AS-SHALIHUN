@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Perpustakaan Digital | Majelis Taklim As-Shalihun</title>
+    <meta name="description" content="Koleksi 1000+ kitab klasik & kontemporer berkualitas tinggi. Harga mulai Rp10.000. 100% untuk dakwah."/>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"/>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/perpustakaan.css"/>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+</head>
+<body>
+
+    <a href="https://wa.me/6285640401984?text=Assalamu%27alaikum%2C%20saya%20mau%20order%20kitab..." class="wa-float" target="_blank" title="Hubungi Admin">
+        <i class="ri-whatsapp-line"></i>
+    </a>
+    <div class="cart-float" onclick="toggleCart()" title="Keranjang Belanja">
+        <i class="ri-shopping-cart-line"></i>
+        <span class="cart-count">0</span>
+    </div>
+
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <img src="https://i.imgur.com/5KjK8pL.jpg" alt="As-Shalihun">
+                <div>
+                    <h1>Majelis Taklim</h1>
+                    <span>As-Shalihun</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html#home">Beranda</a>
+                <a href="index.html#about">Tentang</a>
+                <a href="#library" class="active">Perpustakaan</a>
+                <a href="index.html#contact">Kontak</a>
+                <div class="theme-toggle">
+                    <input type="checkbox" id="themeSwitch">
+                    <label for="themeSwitch" title="Mode Gelap/Terang"><i class="ri-moon-line"></i><i class="ri-sun-line"></i></label>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero section-small" style="height: auto; min-height: 400px; background: var(--primary); padding-top: 150px; padding-bottom: 50px;">
+        <div class="overlay" style="background: none;"></div>
+        <div class="container hero-content" style="padding-top: 0; text-align: left; max-width: 1180px;">
+            <h2 style="font-size: 3.5rem; text-align: left;" data-aos="fade-right">Koleksi Kitab Digital<span>Premium</span></h2>
+            <p style="font-size: 1.2rem; text-align: left;" data-aos="fade-right" data-aos-delay="200">Jelajahi lebih dari **1000** judul kitab dari berbagai disiplin ilmu Islam.</p>
+        </div>
+    </section>
+
+    <section id="library" class="library section">
+        <div class="container">
+            <div class="library-controls" data-aos="fade-up">
+                <div class="search-box">
+                    <i class="ri-search-line"></i>
+                    <input type="text" id="searchBook" placeholder="Cari judul, penulis, atau kategori..." onkeyup="filterBooks()">
+                </div>
+                <select id="categoryFilter" onchange="filterBooks()">
+                    <option value="">Semua Kategori (1000+ Kitab)</option>
+                    <option value="Tafsir">Tafsir</option>
+                    <option value="Hadits">Hadits</option>
+                    <option value="Fiqih">Fiqih</option>
+                    <option value="Aqidah">Aqidah</option>
+                    <option value="Tazkiyah">Tazkiyah</option>
+                    <option value="Sejarah">Sejarah & Sirah</option>
+                    <option value="Bahasa Arab">Bahasa Arab</option>
+                </select>
+            </div>
+
+            <div class="books-grid" id="booksGrid">
+                </div>
+            <button class="btn-loadmore" id="loadMore">Muat Lebih Banyak <i class="ri-download-line"></i></button>
+        </div>
+    </section>
+
+    <section class="testimonials section-dark">
+        <div class="container">
+            <h2 class="section-title">Apa Kata Pembaca?</h2>
+            <div class="swiper testimonialSwiper">
+                <div class="swiper-wrapper" id="testimonialSlider"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close ri-close-line" onclick="document.getElementById('paymentModal').style.display='none'"></span>
+            <i class="ri-wallet-line modal-icon"></i>
+            <h3>Pembelian Langsung</h3>
+            <div id="bookTitle" class="book-title"></div>
+            <div id="bookPrice" class="book-price"></div>
+            
+            <div class="qris-box">
+                <p>Lakukan transfer ke rekening atau **Scan QRIS** di bawah:</p>
+                <img src="https://i.imgur.com/YourQRIS.jpg" alt="QRIS" loading="lazy">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="buyerName" placeholder="Nama Lengkap" required>
+                <input type="text" id="buyerWA" placeholder="Nomor WhatsApp (6285640401984)" required>
+                <input type="file" id="proofImage" accept="image/*" required>
+                <label for="proofImage" class="file-label"><i class="ri-upload-2-line"></i> Upload Bukti Transfer</label>
+            </div>
+
+            <button class="btn-primary full" onclick="sendToWhatsApp()">
+                <i class="ri-whatsapp-line"></i> Konfirmasi Pembayaran via Admin
+            </button>
+            <p class="note">Link download akan dikirimkan maksimal 1×10 menit setelah konfirmasi.</p>
+        </div>
+    </div>
+
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Keranjang (<span id="cartTotalItems">0</span>)</h3>
+            <span class="close-cart ri-close-line" onclick="toggleCart()"></span>
+        </div>
+        <div id="cartItems" class="cart-items-list"></div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <span>Total Belanja:</span>
+                <strong id="cartTotalPrice">Rp 0</strong>
+            </div>
+            <button class="btn-primary full" onclick="checkoutCart()">Checkout via WhatsApp</button>
+        </div>
+    </div>
+    
+    <div id="toast-container"></div>
+    
+    <div class="audio-control" onclick="toggleAudio()" title="Murottal Al-Qur'an">
+        <i class="ri-volume-up-fill" id="audioIcon"></i>
+        <span>Murottal</span>
+    </div>
+
+    <audio id="murottal" loop preload="auto">
+        <source src="https://archive.org/download/murottal-alafasy/murottal.mp3" type="audio/mp3">
+    </audio>
+
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <h3>Majelis Taklim As-Shalihun</h3>
+                <p>Perpustakaan Digital Premium Islami. 100% untuk kepentingan dakwah dan operasional majelis.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Tautan Cepat</h4>
+                <a href="index.html#home">Beranda</a>
+                <a href="index.html#about">Tentang Kami</a>
+                <a href="#library">Koleksi Kitab</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Hubungi Kami</h4>
+                <p><i class="ri-whatsapp-line"></i> Admin: <a href="https://wa.me/6285640401984" target="_blank">0812-3456-7890</a></p>
+                <p><i class="ri-mail-line"></i> Email: <a href="mailto:admin@asshalihun.com">admin@asshalihun.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2025 Majelis Taklim As-Shalihun — Dibangun dengan ❤️ untuk umat</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/perpustakaan.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        // Memastikan buku ter-render dan keranjang ter-update saat perpustakaan.html dibuka
+        window.onload = () => {
+            initDarkMode(); // Untuk mode gelap/terang
+            initTestimonials(); // Memuat testimonial
+            renderBooks(); // Memuat buku
+            updateCartUI(); // Memperbarui keranjang
+            // Tidak perlu startCountdown dan preloader di halaman ini
+        };
+    </script>
+</body>
+</html>
